@@ -10,6 +10,7 @@ The full description of each measure is on the principle's own page on nsm.no.
 The priority comes from nsm_iso_mapping.py (same spreadsheet).
 """
 
+import cyber_level
 import nsm_iso_mapping
 
 SOURCE_URL = ("https://nsm.no/regelverk-og-hjelp/rad-og-anbefalinger/stotteprodukter/"
@@ -157,12 +158,14 @@ def sort_key(measure_id):
 
 
 def measure(measure_id):
-    """One measure as a dict: id, title, principle and priority."""
+    """One measure as a dict: id, title, principle, priority, and "high" if NSM
+    highlights it in the announcement of the current cyber risk level."""
     return {
         "id": measure_id,
         "title": TITLES[measure_id],
         "principle": principle_of(measure_id),
         "priority": nsm_iso_mapping.MEASURES[measure_id][0],
+        "high": measure_id in cyber_level.MEASURES,
     }
 
 

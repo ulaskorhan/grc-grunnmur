@@ -289,9 +289,16 @@ def measures_page():
     for measure_id in all_ids:
         counts[rows[measure_id]["status"] if measure_id in rows else "ikke_startet"] += 1
 
+    # The measures NSM highlights at the current cyber risk level, in NSM's order
+    high_ids = [i for i in all_ids if i in cyber_level.MEASURES]
+
     return render_template(
         "measures.html",
         groups=groups,
+        high_ids=high_ids,
+        high_percent=percent_done(high_ids, rows),
+        high_counts={key: sum(1 for i in high_ids if (rows[i]["status"] if i in rows else "ikke_startet") == key)
+                     for key in db.STATUSES},
         rows=rows,
         all_ids=all_ids,
         overall=percent_done(all_ids, rows),

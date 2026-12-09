@@ -56,8 +56,9 @@
     <p>NSM satte det nasjonale cyberrisikonivået til <strong>{{ cyber.current|upper }}</strong>
        {{ cyber.set_on }}. Skalaen har fem nivåer: {{ cyber.scale|join(', ')|lower }}.
        Moderat er normaltilstanden. Det var første gang NSM publiserte nivået åpent.
-       Ved høyt nivå ber NSM virksomheter om å iverksette forebyggende tiltak straks,
-       blant annet å følge de 21 grunnprinsippene.</p>
+       Ved høyt nivå ber NSM virksomheter om å iverksette forebyggende tiltak straks, og
+       fremhever {{ cyber.measures|length }} utvalgte tiltak fra grunnprinsippene.
+       <a href="{{ url_for('measures_page') }}#hoyt">Se de {{ cyber.measures|length }} tiltakene i Grunnmur</a>.</p>
     <p class="muted">Nivået i banneret skrives inn for hånd fra NSMs kunngjøring. Hver tredje dag
        sjekkes NSMs nyhetsfeed automatisk for nye kunngjøringer (sist kontrollert {{ cyber.checked }}).
        Sjekk alltid <a href="{{ cyber.source_url }}" rel="noopener">NSMs egen kunngjøring</a>

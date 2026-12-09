@@ -34,7 +34,8 @@ Appen er bygget i ni versjoner:
 | v9 | Fremdriftshistorikk: én rad per dag med endringer (fire prosenter, åpne risikoer og avvik), vist i rapporten som et linjediagram med tabell |
 
 Et tynt banner øverst på hver side viser NSMs nasjonale cyberrisikonivå, med datoen NSM satte
-det og datoen det sist ble kontrollert. Forsiden viser åpne risikoer der gjennomgangen er
+det og datoen det sist ble kontrollert. Tiltak-siden merker de 21 tiltakene NSM fremhever i
+kunngjøringen, viser fremdriften på dem, og kan vise bare disse. Forsiden viser åpne risikoer der gjennomgangen er
 forfalt eller skal skje innen 30 dager, og åpne avvik.
 
 ## Slik virker den

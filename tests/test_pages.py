@@ -55,3 +55,17 @@ def test_public_build_contains_no_local_data(client, monkeypatch, url):
     monkeypatch.setitem(app.config, "STATIC_SITE", True)
     html = client.get(url).get_data(as_text=True)
     assert "HEMMELIG" not in html
+
+
+def test_measures_page_marks_the_highlighted_measures(client):
+    import cyber_level
+    html = client.get("/tiltak").get_data(as_text=True)
+    assert 'id="hoyt"' in html and 'id="only-high"' in html
+    assert html.count(" nsm-high") == len(cyber_level.MEASURES)
+    assert 'id="t2.6.7"' in html and "Fremhevet" in html
+
+
+def test_about_page_says_measures_not_principles(client):
+    html = client.get("/om").get_data(as_text=True)
+    assert "de 21 grunnprinsippene" not in html
+    assert "21 utvalgte tiltak" in html

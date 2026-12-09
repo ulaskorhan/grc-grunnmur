@@ -41,6 +41,28 @@
   tiltakene i gruppe 1 ofte årsaken til vellykkede angrep. Gruppe 2 og 3 bygger mer på skjønn,
   og bør vurderes ut fra egen situasjon. Hvert tiltak lenker til den fulle beskrivelsen hos NSM.</p>
 
+{% if high_ids %}
+<!-- The measures NSM highlights at the current cyber risk level (cyber_level.MEASURES).
+     data-ids lets static-mode.js update the bar, % and counts from the browser's data.
+     The checkbox filters the list below with CSS only (style.css, "only-high"). -->
+<section class="high-box" id="hoyt" data-ids="{{ high_ids|join(' ') }}" aria-labelledby="hoyt-tittel">
+  <div class="high-text">
+    <h2 id="hoyt-tittel">Fremhevet ved {{ cyber.current|lower }} cyberrisikonivå</h2>
+    <p class="muted">I kunngjøringen {{ cyber.set_on }} fremhever NSM {{ high_ids|length }} tiltak fra
+       grunnprinsippene: alle i gruppe 1 og noen fra gruppe 2.
+       <a href="{{ cyber.source_url }}" rel="noopener">Les kunngjøringen hos NSM</a>.</p>
+    <label class="high-filter"><input type="checkbox" id="only-high"> Vis bare disse {{ high_ids|length }} tiltakene</label>
+  </div>
+  <div class="high-progress">
+    <span class="high-count"><span data-count="implementert">{{ high_counts.implementert }}</span> av {{ high_ids|length }}
+      implementert</span>
+    <span class="bar" aria-hidden="true"><span class="bar-fill" style="width: {{ high_percent }}%"></span></span>
+    <span class="muted"><span data-count="delvis">{{ high_counts.delvis }}</span> delvis ·
+      <span class="js-pct">{{ high_percent }}</span> % totalt</span>
+  </div>
+</section>
+{% endif %}
+
 <p class="hint muted">Trykk på et tiltak for å sette status. Tiltakene vises også under hvert prinsipp.</p>
 
 <!-- One <details> per group. Group 1 starts open. -->

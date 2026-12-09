@@ -193,7 +193,8 @@ main:focus { outline: none; }   /* main only gets focus from the skip link; no r
 
 /* Progress bar */
 .bar { height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; }
-.bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.bar-fill { display: block; height: 100%;   /* block: a <span> fill ignores its width otherwise */
+            border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
 
 /* Small rounded labels */
 .tag, .status, .chip {
@@ -1024,6 +1025,26 @@ button:active { transform: scale(0.98); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- 6i. Measures NSM highlights at the current cyber risk level ---------- */
+/* A box above the list, with its own progress, and a small tag on each of those measures */
+.high-box {
+  display: grid; gap: 14px; margin: 0 0 20px; padding: 16px; border-radius: 12px;
+  border: 1px solid var(--high); background: var(--high-soft); scroll-margin-top: 72px;
+}
+.high-box h2 { font-size: 1.05rem; margin: 0 0 4px; color: var(--high-text); }
+.high-box p { margin: 0 0 10px; font-size: 0.85rem; }
+.high-filter { display: inline-flex; gap: 8px; align-items: center; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+.high-filter input { width: 18px; height: 18px; accent-color: var(--high); }
+.high-progress { display: grid; gap: 6px; align-content: center; font-size: 0.85rem; }
+.high-count { font-size: 1rem; font-weight: 700; }
+.high-tag { font-size: 0.75rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+            border: 1px solid var(--high); color: var(--high-text); }
+@media (min-width: 640px) { .high-box { grid-template-columns: 1fr 220px; } }
+
+/* "Vis bare disse": hide every other measure on the Tiltak page. CSS only, so it works in
+   both versions without a script; page.js also opens the groups so the result is visible. */
+main:has(#only-high:checked) .themes .measure:not(.nsm-high) { display: none; }
 
 /* ---------- 9. Gentle motion ---------- */
 /* Only for visitors who have not asked for reduced motion. Nothing here carries

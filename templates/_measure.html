@@ -9,13 +9,15 @@
 #}
 {% macro measure_item(m, row, statuses, back, open_id, link, principle=None) -%}
 {% set status = row.status if row else 'ikke_startet' %}
-<details class="control measure item is-{{ status }}" id="t{{ m.id }}" {% if m.id == open_id %}open{% endif %}>
+<details class="control measure item is-{{ status }}{{ ' nsm-high' if m.high }}" id="t{{ m.id }}" {% if m.id == open_id %}open{% endif %}>
   <summary>
     <span class="control-id">{{ m.id }}</span>
     <span class="control-title">{{ m.title }}</span>
     <span class="control-meta">
       {# A plain label, not a link: a link inside the clickable row confuses screen readers (WCAG 4.1.2) #}
       {% if principle %}<span class="chip" title="NSM-prinsipp {{ m.principle }}">NSM {{ m.principle }}</span>{% endif %}
+      {# One of the measures NSM highlights at the current cyber risk level (cyber_level.MEASURES) #}
+      {% if m.high %}<span class="high-tag" title="Fremhevet av NSM ved dagens cyberrisikonivå">Fremhevet</span>{% endif %}
       <span class="prio prio-{{ m.priority }}" title="NSMs prioriteringsgruppe">Prioritet {{ m.priority }}</span>
       <span class="status status-{{ status }}">{{ statuses[status] }}</span>
     </span>

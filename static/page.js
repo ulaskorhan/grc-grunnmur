@@ -29,6 +29,15 @@
     });
   });
 
+  // Tiltak page: "Vis bare disse" (the measures NSM highlights). The hiding is done in
+  // style.css; here the groups are opened, so the remaining measures are visible.
+  const onlyHigh = document.getElementById("only-high");
+  if (onlyHigh) {
+    onlyHigh.addEventListener("change", function () {
+      if (onlyHigh.checked) document.querySelectorAll(".themes > details").forEach(function (d) { d.open = true; });
+    });
+  }
+
   // The print button in the report
   document.querySelectorAll("[data-print]").forEach(function (button) {
     button.addEventListener("click", function () { window.print(); });

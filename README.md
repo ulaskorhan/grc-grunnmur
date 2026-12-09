@@ -35,6 +35,8 @@ The app was built in nine versions:
 
 A thin banner at the top of every page shows NSM's national cyber risk level
 (nasjonalt cyberrisikonivå), with the date NSM set it and the date it was last checked.
+The Tiltak page marks the 21 measures NSM highlights in its announcement of the current
+level, shows the progress on them, and can show only those.
 The homepage lists open risks whose review is overdue or due within 30 days, and open incidents.
 
 ## How it works
